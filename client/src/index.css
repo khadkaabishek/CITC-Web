@@ -1,0 +1,84 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@theme {
+  --color-primary: #1E5FBF;
+  --color-primary-dark: #164A99;
+  --color-primary-light: #2B7FFF;
+  --color-dark-bg: #0f172a;
+  --color-dark-card: #1e293b;
+  --color-dark-text: #f8fafc;
+}
+
+:root {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+}
+
+body {
+  @apply bg-white text-gray-900 dark:bg-dark-bg dark:text-dark-text transition-colors duration-300;
+}
+
+/* Tech Background Pattern */
+/* Tech Background Pattern */
+.tech-bg {
+  background-color: transparent;
+  background-image:
+    linear-gradient(rgba(30, 95, 191, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30, 95, 191, 0.08) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+  -webkit-mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  animation: pulse-grid 10s infinite alternate;
+}
+
+.dark .tech-bg {
+  background-image:
+    linear-gradient(rgba(30, 95, 191, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30, 95, 191, 0.12) 1px, transparent 1px);
+}
+
+@keyframes pulse-grid {
+  0% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0.5;
+    transform: scale(1.05);
+  }
+}
+
+/* Floating Shapes for Hero */
+.hero-shape {
+  position: absolute;
+  filter: blur(50px);
+  z-index: -1;
+  opacity: 0.4;
+  animation: float 20s infinite;
+}
+
+.dark .hero-shape {
+  opacity: 0.2;
+}
+
+@keyframes float {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+
+  33% {
+    transform: translate(30px, -50px) rotate(10deg);
+  }
+
+  66% {
+    transform: translate(-20px, 20px) rotate(-5deg);
+  }
+
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+}
